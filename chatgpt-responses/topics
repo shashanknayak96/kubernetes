@@ -1,0 +1,133 @@
+🧭 Phase 1: Basic Structure (don’t skip)
+1. Namespaces (ns)
+
+👉 Learn this first.
+
+What they are (logical grouping)
+Why they exist (separate apps/environments)
+Default namespace vs custom
+
+📌 Goal:
+
+Understand “where your resources live”
+
+2. Pods (core concept)
+
+👉 Most important building block
+
+What a pod is
+One container vs multiple containers
+Pod lifecycle (created → running → terminated)
+
+📌 Goal:
+
+Understand “how apps run”
+
+3. kubectl basics
+
+👉 You’ll use this everywhere
+
+get, describe, delete
+logs
+exec (enter container)
+
+📌 Goal:
+
+Be able to inspect and debug pods
+
+🧭 Phase 2: Managing Applications
+4. Deployments
+
+👉 First real “production-like” concept
+
+Why not create pods directly
+Replica concept
+Self-healing
+Scaling
+
+📌 Goal:
+
+“I want 3 pods always running”
+
+5. ReplicaSets (light understanding)
+
+👉 Don’t go too deep
+
+Deployment uses ReplicaSet internally
+
+📌 Goal:
+
+Know what’s happening under the hood
+
+🧭 Phase 3: Networking (very important)
+6. Services
+
+👉 This is where most beginners get confused
+
+Why pods are not stable
+ClusterIP (internal access)
+NodePort (access from your machine)
+
+📌 Goal:
+
+Access your app from outside
+
+7. DNS inside cluster
+
+👉 Optional but useful
+
+How pods talk to each other using names
+🧭 Phase 4: Configuration
+8. ConfigMaps
+
+👉 Store configuration
+
+Environment variables
+External config
+9. Secrets
+
+👉 Same as ConfigMap but for sensitive data
+
+🧭 Phase 5: Storage (basic level)
+10. Volumes
+
+👉 Data persistence
+
+What happens when pod dies
+Basic volume types
+🧭 Phase 6: Real-world usage
+11. Multi-resource YAML files
+
+👉 Combine everything
+
+Namespace + Deployment + Service
+12. Debugging
+
+👉 Very important skill
+
+Why pod is failing
+Logs
+Events
+🧠 The Correct Learning Order (SHORT VERSION)
+
+Follow this strictly:
+
+Namespace
+Pod
+kubectl commands
+Deployment
+Service
+ConfigMap + Secret
+Volumes
+Debugging
+⚠️ Common Mistake (avoid this)
+
+Don’t:
+
+Jump to Helm
+Jump to Ingress
+Jump to advanced networking
+
+👉 First make sure:
+
+You can deploy an app and access it

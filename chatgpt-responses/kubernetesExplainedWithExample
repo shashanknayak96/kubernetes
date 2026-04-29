@@ -1,0 +1,175 @@
+🏗️ Step 0: What is Kubernetes (in one line)
+
+Kubernetes =
+👉 A system that runs and manages your apps automatically.
+
+🍕 The Example You’ll Never Forget
+
+Imagine you run a pizza delivery company.
+
+Customers place orders
+You have cooks (workers)
+A manager assigns work
+You want:
+Orders always fulfilled
+No overload
+Fast delivery
+
+👉 Kubernetes = the system that runs your pizza company
+
+🧱 Step 1: Cluster
+
+👉 A cluster = the whole pizza company
+
+All machines together
+In kind → these are just Docker containers
+🖥️ Step 2: Nodes
+
+👉 A node = one machine (one worker kitchen)
+
+In kind → each node = Docker container
+
+Types:
+
+Control Plane Node → manager office
+Worker Node → kitchen where pizzas are made
+🧠 Step 3: Control Plane (THE BRAIN)
+
+👉 This is the manager
+
+It:
+
+Takes orders
+Decides who does what
+Fixes problems
+
+You never cook here — only decisions happen.
+
+📦 Step 4: Pod (MOST IMPORTANT)
+
+👉 A pod = one pizza order being cooked
+
+Contains your app (container)
+Smallest unit in Kubernetes
+
+Example:
+
+Your Node.js app = 1 pod
+🚀 Step 5: Deployment
+
+👉 A deployment = “I want 3 identical pizzas always cooking”
+
+Example:
+
+You say: “Always keep 3 pods running”
+
+If one crashes → Kubernetes creates a new one
+
+👷 Step 6: kubelet
+
+kubelet =
+👉 the worker on each node
+
+What it does:
+
+Gets instructions from manager
+Actually runs the pod
+
+Manager says:
+
+“Make pizza”
+
+kubelet says:
+
+“I’m cooking it now”
+
+🧑‍💼 Step 7: Scheduler
+
+👉 The task assigner
+
+It decides:
+
+“Which kitchen (node) should cook this pizza?”
+
+🗂️ Step 8: API Server
+
+👉 The reception desk
+
+Everything goes through this:
+
+kubectl apply -f app.yaml
+
+You → API Server → Kubernetes
+
+🛠️ Step 9: kubeadm
+
+kubeadm =
+👉 the tool that sets up the whole pizza company
+
+Creates manager
+Connects workers
+
+👉 In kind, this happens automatically
+
+🌐 Step 10: Service
+
+👉 A service = delivery counter
+
+Problem:
+
+Pods keep changing (die/restart)
+
+Solution:
+
+Service gives stable address
+
+So customers always reach your app
+
+🔄 FULL FLOW (This is the part to remember forever)
+
+Let’s say you deploy an app:
+
+1. You say:
+kubectl apply -f app.yaml
+
+👉 Goes to API Server
+
+2. Control plane reads it:
+
+“User wants 3 pods”
+
+3. Scheduler decides:
+
+“Run pod #1 on node A
+Run pod #2 on node B”
+
+4. kubelet on each node:
+Pulls image
+Starts containers
+5. Deployment ensures:
+
+“Always keep 3 running”
+
+6. If one pod dies:
+Kubernetes automatically creates a new one
+🧠 SUPER SIMPLE SUMMARY
+
+If you remember only this, you’re good:
+
+Cluster → whole system
+Node → machine
+Control plane → brain
+Pod → your app
+Deployment → keeps apps running
+kubelet → runs apps on nodes
+Service → exposes app
+🎯 One final analogy (burn this in memory)
+Kubernetes	Pizza Company
+Cluster	Entire business
+Node	Kitchen
+Control Plane	Manager
+Pod	Pizza order
+Deployment	“Always 3 pizzas” rule
+kubelet	Cook
+Scheduler	Task assigner
+Service	Delivery counter

@@ -1,0 +1,186 @@
+🧭 🧱 PHASE 1: Core Foundations (Basics Done Right)
+
+👉 Goal: Understand how Kubernetes thinks
+
+✅ Must Know
+Pods (YAML + CLI)
+Multi-container Pods
+Labels & Selectors
+Namespaces
+🧪 Scenarios to Practice
+Create multiple pods in one YAML
+Use labels and filter:
+kubectl get pods -l app=nginx
+⚙️ 🚀 PHASE 2: Workloads (REAL CORE)
+
+👉 This is where real usage starts
+
+✅ Must Know
+Deployments
+ReplicaSets (concept)
+Rolling Updates
+Rollbacks
+🧪 Scenarios
+Scale up/down
+Break deployment (wrong image)
+Rollback
+kubectl rollout undo deployment <name>
+🌐 🌍 PHASE 3: Networking (VERY IMPORTANT)
+
+👉 Most confusion happens here
+
+✅ Must Know
+Services:
+ClusterIP
+NodePort
+LoadBalancer
+DNS inside cluster
+Pod-to-Pod communication
+🧪 Scenarios
+🔥 1. Pod IP changes
+Restart pod → IP changes
+Fix using Service
+🔥 2. Test DNS
+
+Inside BusyBox:
+
+wget -qO- http://my-service
+🔥 3. App not accessible externally
+Fix using NodePort / LoadBalancer
+💾 📦 PHASE 4: Storage
+
+👉 Stateless vs Stateful difference
+
+✅ Must Know
+Volumes
+PersistentVolume (PV)
+PersistentVolumeClaim (PVC)
+🧪 Scenarios
+🔥 Pod restart loses data
+Fix with volume
+🔥 Database pod restart
+Data must persist
+🔍 ❤️ PHASE 5: Health & Reliability
+
+👉 This is where your readiness probe insight fits
+
+✅ Must Know
+Readiness Probe
+Liveness Probe
+Startup Probe
+🧪 Scenarios
+🔥 No readiness probe
+
+→ Traffic goes to broken pod
+
+🔥 Slow app startup
+
+→ Liveness kills it → fix with startup probe
+
+⚡ 📊 PHASE 6: Resource Management
+
+👉 Prevent cluster crashes
+
+✅ Must Know
+resources:
+  requests:
+  limits:
+🧪 Scenarios
+🔥 OOMKilled
+Set low memory
+Observe crash
+🔥 Pod Pending
+Not enough resources
+🧠 🔁 PHASE 7: Failure & Debugging (CRITICAL SKILL)
+
+👉 This separates beginners from real engineers
+
+✅ Must Know Commands
+kubectl logs <pod>
+kubectl describe pod <pod>
+kubectl exec -it <pod> -- sh
+🧪 Failure Scenarios
+🔥 CrashLoopBackOff
+App crashes repeatedly
+🔥 ImagePullBackOff
+Wrong image
+🔥 Pending Pod
+Scheduling issue
+🔐 🔑 PHASE 8: Configuration
+✅ Must Know
+ConfigMaps
+Secrets
+🧪 Scenarios
+🔥 Hardcoded config
+
+→ Move to ConfigMap
+
+🔥 Passwords in YAML ❌
+
+→ Use Secrets
+
+📡 🌍 PHASE 9: Traffic Management
+✅ Must Know
+Ingress (VERY IMPORTANT)
+🧪 Scenario
+🔥 Multiple services, one domain
+/api → backend
+/ → frontend
+📈 ⚡ PHASE 10: Scaling
+✅ Must Know
+Horizontal Pod Autoscaler (HPA)
+🧪 Scenario
+🔥 Traffic spike
+
+→ Auto scale pods
+
+🧱 ⚙️ PHASE 11: Scheduling & Nodes
+✅ Must Know
+NodeSelector
+Taints & Tolerations (basic idea)
+🧪 Scenario
+🔥 Pod stuck in Pending
+
+→ Wrong node constraints
+
+🔐 🛡 PHASE 12: Security Basics
+✅ Must Know
+RBAC (basic idea)
+Non-root containers
+📦 🚀 PHASE 13: Real-World Tooling
+✅ Must Know
+Helm (package manager)
+🧠 🔥 FINAL STAGE: Production Thinking
+💡 You should be able to answer:
+What happens if a pod dies?
+What happens during deployment update?
+How traffic is routed?
+Where data is stored?
+How system behaves under load?
+🧪 🔥 MASTER PRACTICE (VERY IMPORTANT)
+
+Do this full flow:
+
+Build a mini system:
+Deployment (3 replicas)
+Service
+Add readiness probe
+Add resource limits
+Add ConfigMap
+Then break it:
+Wrong image → fix it
+Remove readiness → observe issue
+Kill pods → observe self-healing
+Limit memory → crash it
+🧭 FINAL MENTAL MODEL
+
+Think in layers:
+
+Container → Pod → Deployment → Service → Ingress
+🚀 If You Follow This
+
+You won’t just “know Kubernetes”
+
+You’ll understand:
+
+👉 how real systems behave, fail, and recover
